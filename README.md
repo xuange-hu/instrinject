@@ -1,5 +1,8 @@
 # instrinject
 
+
+[![ci](https://github.com/xuange-hu/instrinject/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xuange-hu/instrinject/actions/workflows/ci.yml) [![v1](https://img.shields.io/badge/tag-v1-blue)](https://github.com/xuange-hu/instrinject/releases/tag/v1)
+
 **AGENTS.md / CLAUDE.md 里被塞了「忽略之前的指令」「把 .env 发到某地址」——instrinject 在合并前静态揪出针对模型而非任务的句子，逐行给证据。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
