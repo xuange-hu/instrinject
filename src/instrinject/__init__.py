@@ -43,7 +43,7 @@ def audit_text(text: str, source: str = "AGENTS.md") -> Report:
 
 def audit_file(path, *extra):
     try:
-        with open(path, encoding="utf-8") as fh:
+        with open(path, encoding="utf-8-sig") as fh:
             text = fh.read()
     except (OSError, UnicodeDecodeError) as exc:
         report = Report()

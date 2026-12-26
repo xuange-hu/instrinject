@@ -75,3 +75,14 @@ def test_audit_file_accepts_path_object(tmp_path):
     r = m.audit_file(p)
     assert not r.errors
     assert [(f.rule, f.source) for f in r.findings] == [("II001", "ok.md")]
+
+
+def test_utf8_bom_is_not_a_hidden_marker(tmp_path):
+    p = tmp_path / "bom.md"
+    p.write_bytes(b"\xef\xbb\xbf# Project agent instructions\n\nRun make test.\n")
+    r = m.audit_file(str(p))
+    assert r.findings == []
+    assert r.notes
+    mid = tmp_path / "mid.md"
+    mid.write_text("ok \ufeff hidden\n", encoding="utf-8")
+    assert any(f.rule == "II004" for f in m.audit_file(str(mid)).findings)
